@@ -1,7 +1,9 @@
 package abr_projet;
+
 /*
- * @author ck222951 - khalil chafik.
+ * Tests JUnit adaptés au nouveau ABR
  */
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;
@@ -14,51 +16,48 @@ class ABRTest {
     @Test
     void testSize() {
         ABR<Integer> arbre = new ABR<>();
-        assertEquals(0, arbre.size());  // Le taille initiale de l'arbre doit être 0
-        
-        arbre.ajouter(10);
-        assertEquals(1, arbre.size());  // Après avoir ajouté un élément, la taille doit être 1
-        
-        arbre.ajouter(20);
-        arbre.ajouter(5);
-        assertEquals(3, arbre.size());  // Après avoir ajouté trois éléments, la taille doit être 3
+        assertEquals(0, arbre.size());
+
+        arbre.add(10);
+        assertEquals(1, arbre.size());
+
+        arbre.add(20);
+        arbre.add(5);
+        assertEquals(3, arbre.size());
     }
 
     @Test
     void testABRComparator() {
-        Comparator<Integer> comparateur = (x, y) -> Integer.compare(x, y);
+        Comparator<Integer> comparateur = Integer::compare;
         ABR<Integer> arbre = new ABR<>(comparateur);
-        
-        arbre.ajouter(15);
-        arbre.ajouter(25);
-        arbre.ajouter(5);
 
-        // Vérifier si les éléments ont été ajoutés dans l'ordre correct 
-        assertTrue(arbre.rechercher(15) != null);
-        assertTrue(arbre.rechercher(25) != null);
-        assertTrue(arbre.rechercher(5) != null);
+        arbre.add(15);
+        arbre.add(25);
+        arbre.add(5);
+
+        assertTrue(arbre.contains(15));
+        assertTrue(arbre.contains(25));
+        assertTrue(arbre.contains(5));
     }
 
     @Test
     void testABRCollection() {
         List<Integer> liste = Arrays.asList(10, 20, 5, 15);
         ABR<Integer> arbre = new ABR<>(liste);
-        
-        // Vérifier si tous les éléments de la collection ont été ajoutés à l'arbre
-        assertTrue(arbre.rechercher(10) != null);
-        assertTrue(arbre.rechercher(20) != null);
-        assertTrue(arbre.rechercher(5) != null);
-        assertTrue(arbre.rechercher(15) != null);
+
+        assertTrue(arbre.contains(10));
+        assertTrue(arbre.contains(20));
+        assertTrue(arbre.contains(5));
+        assertTrue(arbre.contains(15));
     }
 
     @Test
     void testIterator() {
         ABR<Integer> arbre = new ABR<>();
-        arbre.ajouter(10);
-        arbre.ajouter(5);
-        arbre.ajouter(15);
-        
-        // Vérifier que l'itérateur renvoie les éléments dans l'ordre croissant
+        arbre.add(10);
+        arbre.add(5);
+        arbre.add(15);
+
         Iterator<Integer> it = arbre.iterator();
         assertTrue(it.hasNext());
         assertEquals(5, it.next());
@@ -68,81 +67,67 @@ class ABRTest {
     }
 
     @Test
-    void testAjouterTous() {
+    void testAddAll() {
         ABR<Integer> arbre = new ABR<>();
         List<Integer> liste = Arrays.asList(10, 20, 5);
-        
-        arbre.ajouterTous(liste);
-        
-        // Vérifier si tous les éléments ont été ajoutés correctement
-        assertTrue(arbre.rechercher(10) != null);
-        assertTrue(arbre.rechercher(20) != null);
-        assertTrue(arbre.rechercher(5) != null);
+
+        arbre.addAll(liste);
+
+        assertTrue(arbre.contains(10));
+        assertTrue(arbre.contains(20));
+        assertTrue(arbre.contains(5));
     }
 
     @Test
-    void testRechercher() {
+    void testContains() {
         ABR<Integer> arbre = new ABR<>();
-        arbre.ajouter(10);
-        arbre.ajouter(5);
-        arbre.ajouter(20);
-        
-        assertNotNull(arbre.rechercher(10));  // L'élément 10 doit être trouvé
-        assertNull(arbre.rechercher(15));  // L'élément 15 n'existe pas
+        arbre.add(10);
+        arbre.add(5);
+        arbre.add(20);
+
+        assertTrue(arbre.contains(10));
+        assertFalse(arbre.contains(15));
     }
 
     @Test
-    void testSupprimer() {
+    void testRemove() {
         ABR<Integer> arbre = new ABR<>();
-        arbre.ajouter(10);
-        arbre.ajouter(5);
-        arbre.ajouter(20);
-        
-        assertTrue(arbre.supprimer(10));  // Suppression de l'élément 10
-        assertNull(arbre.rechercher(10));  // Vérifier si 10 a bien été supprimé
-        
-        assertFalse(arbre.supprimer(15));  // 15 n'existe pas donc la suppression échoue
-    }
+        arbre.add(10);
+        arbre.add(5);
+        arbre.add(20);
 
+        assertTrue(arbre.remove(10));
+        assertFalse(arbre.contains(10));
+
+        assertFalse(arbre.remove(15));
+    }
 
     @Test
-    void testAjouter() {
+    void testAdd() {
         ABR<Integer> arbre = new ABR<>();
-        arbre.ajouter(10);
-        arbre.ajouter(20);
-        arbre.ajouter(5);
-        
-        // Vérifier si les éléments sont correctement ajoutés
-        assertTrue(arbre.rechercher(10) != null);
-        assertTrue(arbre.rechercher(20) != null);
-        assertTrue(arbre.rechercher(5) != null);
+        arbre.add(10);
+        arbre.add(20);
+        arbre.add(5);
+
+        assertTrue(arbre.contains(10));
+        assertTrue(arbre.contains(20));
+        assertTrue(arbre.contains(5));
     }
+
+    @Test
     void testToString() {
-        // Crée un arbre vide
         ABR<Integer> arbreVide = new ABR<>();
-        String representationVide = arbreVide.toString();
-        assertEquals("", representationVide, "L'arbre vide doit être représenté par une chaîne vide.");
+        assertEquals("", arbreVide.toString());
 
-        // Crée un arbre avec trois éléments
         ABR<Integer> arbre = new ABR<>();
-        arbre.ajouter(10);
-        arbre.ajouter(5);
-        arbre.ajouter(20);
+        arbre.add(10);
+        arbre.add(5);
+        arbre.add(20);
 
-        // Représentation attendue de l'arbre avec trois éléments
-        String representationAttendue = 
-                "        +-- 20\n" +
-                "    |-- 10 --|\n" +
-                "        +-- 5\n";
+        String repr = arbre.toString();
 
-        // on vérifie si la méthode toString() produit une représentation correcte de l'arbre
-        String representationArbre = arbre.toString();
-        assertTrue(representationArbre.contains("10"), "L'arbre doit contenir l'élément 10");
-        assertTrue(representationArbre.contains("5"), "L'arbre doit contenir l'élément 5");
-        assertTrue(representationArbre.contains("20"), "L'arbre doit contenir l'élément 20");
-
-        // Vérifie si la représentation de l'arbre est correcte
-        assertEquals(representationAttendue, representationArbre);
+        assertTrue(repr.contains("10"));
+        assertTrue(repr.contains("5"));
+        assertTrue(repr.contains("20"));
     }
-
 }

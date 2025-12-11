@@ -1,91 +1,103 @@
 package abr_projet;
+
 /*
- * @author ck222951 - khalil chafik.
- */
+    @authors MESTI Mohamed
+             FATNI Ilyass
+*/
+
 import java.util.Random;
 
 public class ABRExecutionTime {
-	 public static void main(String[] args) {
-	        int taille = 5000; // Nombre total de clés à insérer
-	        int intervalle = 10000; // Intervalle des clés aléatoires
-	        Random rd = new Random();
 
-	        System.out.println("--------------------Insertion et Recherche dans ABR (Cas Aléatoire)--------------------");
+    public static void main(String[] args) {
 
-	        ABR<Integer> abr = new ABR<>();
-	        int[] tabCles = new int[taille];
+        int taille = 5000;       // Nombre total de clés à insérer
+        int intervalle = 10000;  // Intervalle pour les valeurs aléatoires
+        Random rd = new Random();
 
-	        // Génération de clés aléatoires
-	        for (int i = 0; i < taille; i++) {
-	            tabCles[i] = rd.nextInt(intervalle);
-	        }
+        System.out.println("--------------------Insertion et Recherche dans ABR (Cas Aléatoire)--------------------");
 
-	        // Insertion aléatoire dans le ABR
-	        long debutInsertion = System.currentTimeMillis();
+        ABR<Integer> abr = new ABR<>();
+        int[] tabCles = new int[taille];
 
-	        for (int cle : tabCles) {
-	            abr.ajouter(cle);
-	        }
+        // Génération des clés aléatoires
+        for (int i = 0; i < taille; i++) {
+            tabCles[i] = rd.nextInt(intervalle);
+        }
 
-	        long finInsertion = System.currentTimeMillis();
-	        long tempsInsertion = finInsertion - debutInsertion;
+        // Insertion aléatoire dans l’ABR
+        long debutInsertion = System.currentTimeMillis();
 
-	        System.out.println("Durée de construction (insertion aléatoire): " + tempsInsertion + " ms");
+        for (int cle : tabCles) {
+            abr.add(cle);   // add() dans le nouveau ABR
+        }
 
-	        // Préparation des clés pour la recherche
-	        int n = taille / 2; // Nombre de recherches
-	        int[] clesRecherche = new int[n * 2]; // Clés pour recherche (présentes et absentes)
+        long finInsertion = System.currentTimeMillis();
+        long tempsInsertion = finInsertion - debutInsertion;
 
-	        // Génération de clés présentes et absentes
-	        for (int i = 0; i < n; i++) {
-	            clesRecherche[i] = tabCles[rd.nextInt(taille)]; // Clés aléatoires dans tabCles (présentes)
-	            clesRecherche[n + i] = intervalle + rd.nextInt(intervalle); // Clés absentes
-	        }
+        System.out.println("Durée de construction (insertion aléatoire) : " + tempsInsertion + " ms");
 
-	        // Recherche des clés présentes et absentes
-	        long debutRecherche = System.currentTimeMillis();
-	
-	        for (int cle : clesRecherche) {
-	            abr.contains(cle);
-	        }
 
-	        long finRecherche = System.currentTimeMillis();
-	        long tempsRecherche = finRecherche - debutRecherche;
+        // --- Préparation des clés pour la recherche ---
 
-	        System.out.println("Durée totale de recherche (clés présentes et absentes): " + tempsRecherche + " ms");
-	        System.out.println("Durée moyenne de recherche par clé : " + (double) tempsRecherche / (n * 2) + " ms");
+        int n = taille / 2;
+        int[] clesRecherche = new int[n * 2];
 
-	        System.out.println("-----------------------------------------------------------------------");
+        for (int i = 0; i < n; i++) {
+            clesRecherche[i] = tabCles[rd.nextInt(taille)];            // clés présentes
+            clesRecherche[n + i] = intervalle + rd.nextInt(intervalle); // clés absentes
+        }
 
-	        // Cas défavorable : Insertion ordonnée (dans l'ordre croissant)
-	        System.out.println("--------------------Insertion et Recherche dans ABR (Cas Défavorable - Ordre Croissant)--------------------");
 
-	        ABR<Integer> abrDefavorable = new ABR<>();
+        // --- Recherche aléatoire ---
 
-	        // Insertion ordonnée dans le ABR (ordre croissant)
-	        long debutInsertionDefavorable = System.currentTimeMillis();
+        long debutRecherche = System.currentTimeMillis();
 
-	        for (int i = 0; i < taille; i++) {
-	            abrDefavorable.ajouter(i); // Insertion dans l'ordre croissant
-	        }
+        for (int cle : clesRecherche) {
+            abr.contains(cle);   // contains() fonctionne car ABR hérite de AbstractCollection
+        }
 
-	        long finInsertionDefavorable = System.currentTimeMillis();
-	        long tempsInsertionDefavorable = finInsertionDefavorable - debutInsertionDefavorable;
+        long finRecherche = System.currentTimeMillis();
+        long tempsRecherche = finRecherche - debutRecherche;
 
-	        System.out.println("Durée de construction (insertion ordonnée): " + tempsInsertionDefavorable + " ms");
+        System.out.println("Durée totale de recherche : " + tempsRecherche + " ms");
+        System.out.println("Durée moyenne par clé : " + (double) tempsRecherche / (n * 2) + " ms");
 
-	        // Recherche des mêmes clés (présentes et absentes)
-	        long debutRechercheDefavorable = System.currentTimeMillis();
+        System.out.println("-----------------------------------------------------------------------");
 
-	        for (int cle : clesRecherche) {
-	            abrDefavorable.contains(cle);
-	        }
 
-	        long finRechercheDefavorable = System.currentTimeMillis();
-	        long tempsRechercheDefavorable = finRechercheDefavorable - debutRechercheDefavorable;
+        // ----------------------------
+        //   Cas défavorable : ordre croissant
+        // ----------------------------
 
-	        System.out.println("Durée totale de recherche (clés présentes et absentes): " + tempsRechercheDefavorable + " ms");
-	        System.out.println("Durée moyenne de recherche par clé : " + (double) tempsRechercheDefavorable / (n * 2) + " ms");
+        System.out.println("--------------------Insertion et Recherche dans ABR (Cas Défavorable - Ordre Croissant)--------------------");
 
-	    }
-	}
+        ABR<Integer> abrDefavorable = new ABR<>();
+
+        long debutInsertionDefavorable = System.currentTimeMillis();
+
+        for (int i = 0; i < taille; i++) {
+            abrDefavorable.add(i);   // insertion dans l'ordre croissant
+        }
+
+        long finInsertionDefavorable = System.currentTimeMillis();
+        long tempsInsertionDefavorable = finInsertionDefavorable - debutInsertionDefavorable;
+
+        System.out.println("Durée de construction (insertion ordonnée) : " + tempsInsertionDefavorable + " ms");
+
+
+        // Recherche dans l’arbre défavorable
+
+        long debutRechercheDefavorable = System.currentTimeMillis();
+
+        for (int cle : clesRecherche) {
+            abrDefavorable.contains(cle);
+        }
+
+        long finRechercheDefavorable = System.currentTimeMillis();
+        long tempsRechercheDefavorable = finRechercheDefavorable - debutRechercheDefavorable;
+
+        System.out.println("Durée totale de recherche : " + tempsRechercheDefavorable + " ms");
+        System.out.println("Durée moyenne par clé : " + (double) tempsRechercheDefavorable / (n * 2) + " ms");
+    }
+}
